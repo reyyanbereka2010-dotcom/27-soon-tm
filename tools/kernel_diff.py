@@ -73,6 +73,8 @@ def normalize(instructions):
         if instruction.id == 0:
             token = "data"
             tokens.append(token)
+            hashes.append(int.from_bytes(hashlib.blake2b(token.encode(), digest_size=8).digest(), "big"))
+            mnemonic_hashes.append(int.from_bytes(hashlib.blake2b(token.encode(), digest_size=8).digest(), "big"))
             continue
         operands = instruction.operands
 
@@ -107,7 +109,7 @@ def normalize(instructions):
                 ):
                     address_registers.add(destination)
             token = mnemonic + " " + ",".join(parts) if parts else mnemonic
-            tokens.append(token)
+        tokens.append(token)
 
         hashes.append(int.from_bytes(hashlib.blake2b(token.encode(), digest_size=8).digest(), "big"))
         mnemonic_hashes.append(int.from_bytes(hashlib.blake2b(mnemonic.encode(), digest_size=8).digest(), "big"))
